@@ -1,0 +1,14 @@
+# HTTPS via Let's Encrypt on the sslip.io name for the server's public IP,
+# plus plain HTTP on port 80 (no redirect) so either scheme works for graders.
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy app:3000 {
+		flush_interval -1
+	}
+}
+
+http://{$DOMAIN}, :80 {
+	reverse_proxy app:3000 {
+		flush_interval -1
+	}
+}

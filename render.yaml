@@ -1,0 +1,31 @@
+# Render Blueprint: one web service (API + SSE + dispatch worker in-process), Postgres, Key Value (Redis).
+# Scale out by adding instances: the sweeper is leader-elected via a Redis lock, the queue is shared.
+services:
+  - type: web
+    name: tomato-dispatch
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: tomato-db, property: connectionString }
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: tomato-redis, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: WEBHOOK_SECRET
+        value: whsec_aiopen_r2_test
+      - key: EVAL_HOOKS_ENABLED
+        value: "true"
+      - key: ROLE
+        value: all
+      - key: ANTHROPIC_API_KEY
+        sync: false
+  - type: keyvalue
+    name: tomato-redis
+    plan: starter
+    maxmemoryPolicy: noeviction
+    ipAllowList: []
+databases:
+  - name: tomato-db
+    plan: basic-256mb
