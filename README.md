@@ -3,7 +3,7 @@
 Food is ready → the nearest free rider gets an offer within seconds → the customer watches the rider move with a live ETA.
 Node.js (TypeScript, run natively by Node ≥ 22.18) · Fastify · PostgreSQL · Redis (GEO, pub/sub, BullMQ queue).
 
-- **Live demo console (Netlify):** https://tomato-live-dispatch-483f.netlify.app: runs one order end to end against the live API (map, live ETA ticket, support)
+- **Live demo console (Vercel):** https://tomato-live-amber.vercel.app: runs one order end to end against the live API (map, live ETA ticket, support). Same app on Netlify: https://tomato-live-dispatch-483f.netlify.app
 - **Live deployment (AWS, ap-south-1):** https://43-204-170-29.sslip.io (plain HTTP: http://43.204.170.29)
 - OpenAPI docs: **`/docs`** (JSON at `/docs/json`): https://43-204-170-29.sslip.io/docs
 - Health: `/health`
@@ -221,7 +221,7 @@ Creates 100 riders, 20 restaurants and 200 customers through the eval hook. Ride
 
 ### Frontend (Netlify)
 
-`frontend/` is a static demo console (HTML/CSS/JS, Leaflet + OpenStreetMap, no build step). It creates demo actors through the eval hook at a random spot in Bengaluru, then walks one order through every step with the real API: signed-webhook payment, dispatch to the nearest rider, offer acceptance, simulated riding with location pings, and the SSE stream driving the map and ETA. Point it at another backend with `?api=https://host`. Deploy: `cd frontend && npx netlify-cli deploy --prod --dir .`
+`frontend/` is a static demo console (HTML/CSS/JS, Leaflet + OpenStreetMap, no build step). It creates demo actors through the eval hook at a random spot in Bengaluru, then walks one order through every step with the real API: signed-webhook payment, dispatch to the nearest rider, offer acceptance, simulated riding with location pings, and the SSE stream driving the map and ETA. Point it at another backend with `?api=https://host`. Deploy: Vercel project `tomato-live` with Root Directory `frontend` and no build step (live at https://tomato-live-amber.vercel.app), or Netlify: `cd frontend && npx netlify-cli deploy --prod --dir .`
 
 ### AWS (live)
 
