@@ -22,7 +22,21 @@ On the live deployment, every demo account uses the password **`tomato-demo-2026
 
 The accounts are created at boot when `DEMO_PASSWORD` is set. You can also skip logging in: `POST /api/eval/actors` returns ready-made tokens for any number of riders, restaurants and customers. In the Swagger UI at `/docs`, paste a token into **Authorize**.
 
-## Feature status
+## Try it in one command
+
+```bash
+bash scripts/walkthrough.sh            # against the live deployment; pass a base URL to use another
+```
+This runs one order through the real API with curl (needs `curl`, `openssl` and `node`). The steps are:
+1. Create actors through the eval hook.
+2. Place an order, then repeat it with the same `Idempotency-Key`. The repeat returns the same order (200).
+3. Get refused (`PAYMENT_REQUIRED`) when accepting before payment.
+4. Send a signed webhook (200), replay it (409) and send a forged one (401).
+5. Accept the order and mark it ready.
+6. Dispatch to the nearest rider, who accepts the offer.
+7. A rider ping arrives on the customer's SSE stream.
+8. The AI support answer comes from the order's real data.
+
 
 | Requirement | Status | Where |
 |---|---|---|
